@@ -43,17 +43,22 @@ public class StreamAnalytics {
 
     /**
      * Computes cubes for integers in the given range.
-     * Issue #2 - not implemented yet.
      */
     public List<Integer> getCubesInRange(int startInclusive, int endInclusive) {
-        return Collections.emptyList();
+        return IntStream.rangeClosed(startInclusive, endInclusive)
+                .map(n -> n * n * n)
+                .boxed()
+                .collect(Collectors.toList());
     }
 
     /**
      * Generates unique random integers from 1 to 5.
-     * Issue #2 - not implemented yet.
      */
     public List<Integer> generateUniqueRandoms(int count) {
-        return Collections.emptyList();
+        return Stream.generate(Math::random)
+                .map(n -> (int) (n * 5 + 1))
+                .limit(count)
+                .distinct()
+                .collect(Collectors.toList());
     }
 }
